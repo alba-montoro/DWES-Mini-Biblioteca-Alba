@@ -6,9 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 
-class libro extends Model
+class Libro extends Model
 {
-    protected $table = 'autor';
+    protected $table = 'libro';
 
     protected $fillable = [
         'autor_id',
@@ -16,10 +16,11 @@ class libro extends Model
         'isbn',
         'anio_publicacion',
         'paginas',
-        'sinopsis'
+        'sinopsis',
     ];
 
-    public function autor(): BelongsTo {
-    return $this->belongsTo(autor::class);
+    public function autor(): BelongsTo
+    {
+        return $this->belongsTo(Autor::class);
     }
 }
