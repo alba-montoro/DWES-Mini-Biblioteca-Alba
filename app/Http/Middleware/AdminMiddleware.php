@@ -15,7 +15,15 @@ class AdminMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (! $request ->user() || $request->user()->role !== 'admin') {
+        if (! $request->user()) {
+            if ($request->expectsJson()) {
+                abort(401);
+            }
+
+            return redirect()->guest(route('login'));
+        }
+
+        if ($request->user()->role !== 'admin') {
             abort(403);
         }
 

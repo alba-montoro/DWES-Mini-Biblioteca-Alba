@@ -11,8 +11,14 @@
     <!-- Barra de navegación -->
     <nav class="navbar navbar-dark bg-dark mb-4">
         <div class="container">
-            <a class="navbar-brand" href="#">Panel de Administración</a>
-            <a href="{{ url('/') }}" class="btn btn-outline-light btn-sm">Volver a la web</a>
+            <a class="navbar-brand" href="{{ route('admin.index') }}">Panel de Administración</a>
+            <div class="d-flex gap-2 align-items-center">
+                <a href="{{ url('/') }}" class="btn btn-outline-light btn-sm">Volver a la web</a>
+                <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar sesión</button>
+                </form>
+            </div>
         </div>
     </nav>
 
@@ -66,8 +72,8 @@
         <div class="mt-5">
             <h4>Gestión rápida</h4>
             <div class="d-flex gap-2 mt-3">
-                <a href="{{ route('autores.index') }}" class="btn btn-outline-primary">Gestionar Autores</a>
-                <a href="{{ route('libros.index') }}" class="btn btn-outline-success">Gestionar Libros</a>
+                <a href="{{ route('autor.index') }}" class="btn btn-outline-primary">Gestionar Autores</a>
+                <a href="{{ route('libro.index') }}" class="btn btn-outline-success">Gestionar Libros</a>
             </div>
         </div>
     </div>

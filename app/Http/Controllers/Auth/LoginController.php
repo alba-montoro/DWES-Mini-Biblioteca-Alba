@@ -28,6 +28,18 @@ class LoginController extends Controller
     protected $redirectTo = '/home';
 
     /**
+     * Redirect administrators to the admin panel after login.
+     */
+    protected function redirectTo(): string
+    {
+        if (auth()->user()?->role === 'admin') {
+            return route('admin.index');
+        }
+
+        return $this->redirectTo;
+    }
+
+    /**
      * Create a new controller instance.
      *
      * @return void

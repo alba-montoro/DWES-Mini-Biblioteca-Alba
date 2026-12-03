@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\libro;
+use App\Models\Libro;
 use Illuminate\Http\Request;
 
 class LibroController extends Controller
@@ -34,7 +34,7 @@ class LibroController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(libro $libro)
+    public function show(Libro $libro)
     {
         //
     }
@@ -42,7 +42,7 @@ class LibroController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(libro $libro)
+    public function edit(Libro $libro)
     {
         //
     }
@@ -50,7 +50,7 @@ class LibroController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, libro $libro)
+    public function update(Request $request, Libro $libro)
     {
         //
     }
@@ -58,7 +58,7 @@ class LibroController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(libro $libro)
+    public function destroy(Libro $libro)
     {
         //
     }
