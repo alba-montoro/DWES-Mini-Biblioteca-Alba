@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('libro', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('autor_id');
+            $table->foreignId('autor_id')->references('id')->on('autor')->onDelete('restrict');
             $table->string('titulo', 200);
             $table->string('isbn', 13)->unique();
             $table->unsignedSmallInteger('anio_publicacion'); /* El filtro entre 1000-actualidad se hace en otro archivo */
