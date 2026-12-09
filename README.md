@@ -87,6 +87,6 @@ Para acceder a las rutas protegidas de gestión de autores y libros, inicia sesi
 
 ## 📋 Funcionalidades principales
 
-* **Autenticación y Roles:** Control de acceso mediante middleware personalizado (`admin`) para proteger las operaciones de creación, edición y borrado.
+* **Autenticación y Roles:** Control de acceso mediante middleware personalizado (`admin`) para proteger las operaciones sensibles.
 * **Gestión de Autores (`/autor`):** Listado y creación de autores con validación de clave única compuesta (`nombre` + `apellidos`) y control de fecha de nacimiento anterior al día actual.
 * **Gestión de Libros (`/libro`):** Listado con carga de relaciones (`with('autor')`) y alta de nuevos libros asociados a un autor existente con validación de ISBN único.
