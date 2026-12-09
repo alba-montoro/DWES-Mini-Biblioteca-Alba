@@ -1,58 +1,92 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📚 Mini Biblioteca - Gestión de Autores y Libros (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web desarrollada en **Laravel** para la gestión de una biblioteca con relación uno a muchos entre **Autores** y **Libros**, incluyendo sistema de autenticación y panel protegido para administradores.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Requisitos previos
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Antes de instalar el proyecto, asegúrate de tener instalado en tu entorno:
+* **PHP** >= 8.2
+* **Composer**
+* **MySQL / MariaDB**
+* **Node.js y NPM** (opcional, si se compilan assets)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🛠️ Pasos de instalación
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Sigue estos pasos desde la terminal para desplegar el proyecto en local o en servidor:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+### 1. Clonar el repositorio
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/alba-montoro/DWES-Mini-Biblioteca-Alba.git
+cd DWES-Mini-Biblioteca-Alba
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Instalar dependencias de PHP
+```bash
+composer install
+```
 
-## Contributing
+### 3. Configurar el archivo de entorno (`.env`)
+Copia el archivo de ejemplo `.env.example` para crear tu propio `.env`:
+```bash
+cp .env.example .env
+```
+Abre el archivo `.env` y configura los datos de conexión a tu base de datos MySQL y las credenciales del administrador:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=biblioteca
+DB_USERNAME=admin-biblio
+DB_PASSWORD=adminBiblio
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+ADMIN_EMAIL=admin@admin.es
+ADMIN_PASSWORD=Una.Clave8MuySegura
+```
 
-## Code of Conduct
+### 4. Generar la clave de la aplicación
+```bash
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 5. Ejecutar las migraciones y los seeders
+Este comando creará las tablas (`users`, `autor`, `libro`, etc.) e insertará el usuario administrador de pruebas:
+```bash
+php artisan migrate --seed
+```
+*(Si las migraciones ya estaban ejecutadas y solo necesitas crear el usuario administrador, lanza `php artisan db:seed`).*
 
-## Security Vulnerabilities
+### 6. Permisos de carpetas (en entornos Linux / Ubuntu)
+Si despliegas en un servidor Apache/Nginx en Linux, asigna permisos de escritura a las carpetas de almacenamiento y caché:
+```bash
+sudo chmod -R 775 storage bootstrap/cache
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 7. Iniciar el servidor de desarrollo
+Si trabajas en local sin servidor web configurado, arranca el servidor integrado de Artisan:
+```bash
+php artisan serve
+```
+La aplicación estará disponible en `http://127.0.0.1:8000` (o en la ruta correspondiente de tu servidor web).
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 🔐 Credenciales de Administrador (Pruebas)
+
+Para acceder a las rutas protegidas de gestión de autores y libros, inicia sesión con las siguientes credenciales:
+
+* **Correo electrónico:** `admin@admin.es`
+* **Contraseña:** `Una.Clave8MuySegura`
+
+*(Nota: Estas credenciales corresponden a los valores configurados por defecto en el `.env` / Seeder del proyecto).*
+
+---
+
+## 📋 Funcionalidades principales
+
+* **Autenticación y Roles:** Control de acceso mediante middleware personalizado (`admin`) para proteger las operaciones de creación, edición y borrado.
+* **Gestión de Autores (`/autor`):** Listado y creación de autores con validación de clave única compuesta (`nombre` + `apellidos`) y control de fecha de nacimiento anterior al día actual.
+* **Gestión de Libros (`/libro`):** Listado con carga de relaciones (`with('autor')`) y alta de nuevos libros asociados a un autor existente con validación de ISBN único.
