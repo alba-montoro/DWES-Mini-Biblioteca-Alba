@@ -65,16 +65,6 @@
                                         <td>{{ $autor->apellidos }}</td>
                                         <td>{{ $autor->nacionalidad ?? 'No especificada' }}</td>
                                         <td>{{ \Carbon\Carbon::parse($autor->fecha_nacimiento)->format('d/m/Y') }}</td>
-                                        <td class="text-end">
-                                            <a href="{{ route('autores.show', $autor->id) }}" class="btn btn-info btn-sm text-white">Ver</a>
-                                            <a href="{{ route('autores.edit', $autor->id) }}" class="btn btn-warning btn-sm">Editar</a>
-                                            
-                                            <form action="{{ route('autores.destroy', $autor->id) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Seguro que quieres eliminar este autor?');">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
-                                            </form>
-                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>
